@@ -1,0 +1,45 @@
+## 1.1 Context Diagram
+
+The Internal Training Management System is a new software system that supports the newly established Training Department in organizing, managing, and optimizing internal training activities across 7 departments and branches for 150 employees at VIVAS Company[cite: 1]. The context diagram below illustrates the external entities and system interfaces for release 1.0, which integrates directly with the existing Employee Information Management (AIO) system to synchronize employee profiles and login credentials[cite: 1]. The system is expected to evolve over several releases, ultimately expanding to advanced personal development analytics, automated performance tracking, and customized evaluation matrices[cite: 1].
+
+```mermaid
+graph TD
+    %% Central System
+    VIVAS_TMS((Hệ thống QL Đào tạo Nội bộ))
+
+    %% External Entities
+    AIO[Hệ thống Nhân sự AIO]
+    Admin[Người quản trị ứng dụng]
+    TStaff[Nhân viên đào tạo]
+    Head[Trưởng ban đào tạo]
+    Manager[Quản lý phòng ban]
+    Emp[Nhân viên]
+    Comms[Nhân viên truyền thông nội bộ]
+
+    %% Data Flows
+    AIO -->|Thông tin nhân viên & Tài khoản đăng nhập| VIVAS_TMS
+    
+    Admin -->|Thông tin phân quyền & Cấu hình danh mục loại| VIVAS_TMS
+    
+    TStaff -->|Dữ liệu khóa học, Bài kiểm tra, Danh sách gán| VIVAS_TMS
+    
+    Head -->|Lệnh duyệt khóa học/bài thi, Yêu cầu báo cáo| VIVAS_TMS
+    VIVAS_TMS -->|Báo cáo thống kê tình hình học tập toàn công ty| Head
+    
+    Manager -->|Yêu cầu xem thông tin nhân viên thuộc phòng| VIVAS_TMS
+    VIVAS_TMS -->|Tiến độ học tập & Điểm thi của phòng ban| Manager
+    
+    Emp -->|Yêu cầu học, Bài làm kiểm tra| VIVAS_TMS
+    VIVAS_TMS -->|Nội dung bài giảng, Điểm thi, Tiến độ cá nhân| Emp
+    
+    Comms -->|Tin bài truyền thông, Quản lý bình luận/vote| VIVAS_TMS
+
+    %% Style Adjustments
+    style VIVAS_TMS fill:#f9f,stroke:#333,stroke-width:2px;
+    style AIO fill:#fff,stroke:#333,stroke-width:1px;
+    style Admin fill:#fff,stroke:#333,stroke-width:1px;
+    style TStaff fill:#fff,stroke:#333,stroke-width:1px;
+    style Head fill:#fff,stroke:#333,stroke-width:1px;
+    style Manager fill:#fff,stroke:#333,stroke-width:1px;
+    style Emp fill:#fff,stroke:#333,stroke-width:1px;
+    style Comms fill:#fff,stroke:#333,stroke-width:1px;
